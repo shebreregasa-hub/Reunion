@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የኪዳነምህረት የቀድሞ ተማሪዎች መገናኛ ፕሮግራም - ኦፊሴላዊ መድረክ</title>
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --dark-gray: #1f2937;
+            --light-bg: #f3f4f6;
+            --border-color: #e5e7eb;
+            --accent-blue: #3b82f6;
+            --success-green: #10b981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: var(--dark-gray);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Professional Header */
+        header {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-blue);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--light-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        nav a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            padding: 8px 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Announcement Banner */
+        .intro-banner {
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent-blue);
+            padding: 25px;
+            background-color: var(--light-bg);
+            border-radius: 6px;
+            margin-bottom: 40px;
+        }
+
+        .intro-banner h2 {
+            margin-top: 0;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        /* Form & Status Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .panel-title {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* Interactive Form Elements */
+        .form-control {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], input[type="tel"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            color: var(--dark-gray);
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border: none;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-blue);
+        }
+
+        /* Confirmation Status Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: var(--light-bg);
+            color: var(--primary-blue);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 4px solid var(--accent-blue);
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+    </style>
+    <script>
+        function processRegistration(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('nameInput').value.trim();
+            const yearVal = document.getElementById('yearInput').value;
+            
+            if(fullName && yearVal) {
+                alert("ምዝገባዎ በስኬት ተከናውኗል! " + fullName + " ምዝገባዎ በትክክል ተረጋግጧል።");
+                
+                const tableBody = document.getElementById('statusList');
+                const newRow = tableBody.insertRow(0); // Insert at top
+                
+                const nameCell = newRow.insertCell(0);
+                const yearCell = newRow.insertCell(1);
+                const statusCell = newRow.insertCell(2);
+                
+                nameCell.textContent = fullName;
+                yearCell.textContent = yearVal + " ዓ.ም";
+                statusCell.innerHTML = '<span class="badge">✓ ተረጋግጧል</span>';
+                
+                document.getElementById('reunionForm').reset();
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Header Area -->
+    <header>
+        <h1>የኪዳነምህረት የቀድሞ ተማሪዎች መገናኛ ፕሮግራም</h1>
+        <p>ኦፊሴላዊ የዲጂታል ምዝገባ እና ማረጋገጫ ማዕከል</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#info">ስለ መርሃ ግብሩ</a>
+        <a href="#form-section">ዲጂታል ምዝገባ ፎርም</a>
+        <a href="#status-section">የተረጋገጡ ተማሪዎች ዝርዝር</a>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Intro -->
+        <div class="intro-banner" id="info">
+            <h2>የቀድሞ ተማሪዎች ምዝገባን ፈጣን እና ቀልጣፋ የማድረጊያ መድረክ</h2>
+            <p>ይህ የኪዳነምህረት የቀድሞ ተማሪዎች መገናኛ ፕሮግራም (Reunion) ምዝገባን ዲጂታል ለማድረግ የተዘጋጀ የዌብሳይት ፎርም ነው። ተማሪዎች ከታች ያለውን ፎርም በትክክል በመሙላት የምዝገባ ሂደታቸውን ወዲያውኑ ማረጋገጥ እና ስማቸው በራስ-ሰር በተረጋገጡት ዝርዝር ውስጥ እንዲካተት ማድረግ ይችላሉ።</p>
+        </div>
+
+        <div class="grid">
+            
+            <!-- Left Panel: Form -->
+            <div class="panel" id="form-section">
+                <h3 class="panel-title">📝 የዲጂታል ምዝገባ ፎርም</h3>
+                <form id="reunionForm" onsubmit="processRegistration(event)">
+                    <div class="form-control">
+                        <label for="nameInput">ሙሉ ስም *</label>
+                        <input type="text" id="nameInput" required placeholder="ሙሉ ስምዎን እዚህ ያስገቡ">
+                    </div>
+                    
+                    <div class="form-control">
+                        <label for="yearInput">የተመረቁበት / የቀድሞ ክፍል ዓመተ ምህረት *</label>
+                        <select id="yearInput" required>
+                            <option value="">ዓመተ ምህረት ይምረጡ...</option>
+                            <option value="2010">2010 ዓ.ም</option>
+                            <option value="2012">2012 ዓ.ም</option>
+                            <option value="2015">2015 ዓ.ም</option>
+                            <option value="2018">2018 ዓ.ም</option>
+                            <option value="2020">2020 ዓ.ም</option>
+                            <option value="2025">2025 ዓ.ም</option>
+                        </select>
+                    </div>
+
+                    <div class="form-control">
+                        <label for="phoneInput">የስልክ ቁጥር *</label>
+                        <input type="tel" id="phoneInput" required placeholder="09xxxxxxxx">
+                    </div>
+
+                    <div class="form-control">
+                        <label for="refInput">የክፍያ ማረጋገጫ (ትራንዛክሽን ቁጥር / Ref Number) *</label>
+                        <input type="text" id="refInput" required placeholder="የማስተላለፊያ ማረጋገጫ ቁጥር ያስገቡ">
+                    </div>
+
+                    <button type="submit" class="submit-btn">አሁን መዝግብ እና አረጋግጥ</button>
+                </form>
+            </div>
+
+            <!-- Right Panel: Dynamic Status Board -->
+            <div class="panel" id="status-section">
+                <h3 class="panel-title">✅ የምዝገባ ማረጋገጫ ሰሌዳ</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 20px;">ፎርሙን በዲጂታል መንገድ የሞሉ እና ምዝገባቸው የተረጋገጠ የቀድሞ ተማሪዎች ዝርዝር፡</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ስም</th>
+                            <th>የምረቃ ዓመት</th>
+                            <th>ሁኔታ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="statusList">
+                        <tr>
+                            <td>ሄኖክ ካሳሁን</td>
+                            <td>2015 ዓ.ም</td>
+                            <td><span class="badge">✓ ተረጋግጧል</span></td>
+                        </tr>
+                        <tr>
+                            <td>ሳምራዊት በቀለ</td>
+                            <td>2018 ዓ.ም</td>
+                            <td><span class="badge">✓ ተረጋግጧል</span></td>
+                        </tr>
+                        <tr>
+                            <td>ሚካኤል ታደሰ</td>
+                            <td>2020 ዓ.ም</td>
+                            <td><span class="badge">✓ ተረጋግጧል</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 የኪዳነምህረት የቀድሞ ተማሪዎች መገናኛ ፕሮግራም (Alumni Reunion). መብቱ በህግ የተጠበቀ ነው።</p>
+        <p style="font-size: 0.8rem; opacity: 0.8;">የተማሪዎች ግንኙነት አስተባባሪ ዲጂታል ክፍል</p>
+    </footer>
+
+</body>
+</html>
+kida ... html
+General Info
+TypeHTML
+Displaying kidane_mihret_alumni_reunion.html.
